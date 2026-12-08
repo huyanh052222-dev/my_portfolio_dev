@@ -1,0 +1,43 @@
+.project-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-toolbar__clear {
+  height: 2.5rem;
+  padding: 0 0.25rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--pine);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.project-toolbar__clear:hover {
+  color: var(--pine-strong);
+}
+
+.project-toolbar__clear:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+@media (max-width: 640px) {
+  .project-toolbar > * {
+    flex: 1 1 100%;
+  }
+  .project-toolbar__clear {
+    text-align: left;
+  }
+  .field__control--select {
+    width: 100%;
+  }
+}

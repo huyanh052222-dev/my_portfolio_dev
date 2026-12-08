@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <rect width="800" height="500" fill="#FFFFFF"/>
+  <!-- Drafting grid -->
+  <g stroke="#E6EAE1" stroke-width="1">
+    <path d="M80 0V500M160 0V500M240 0V500M320 0V500M400 0V500M480 0V500M560 0V500M640 0V500M720 0V500"/>
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800"/>
+  </g>
+  <!-- Range rings -->
+  <circle cx="400" cy="260" r="170" stroke="#D8DCD3" stroke-width="1" stroke-dasharray="4 6"/>
+  <circle cx="400" cy="260" r="110" stroke="#D8DCD3" stroke-width="1"/>
+  <!-- Crosshair axes -->
+  <path d="M400 44V476M140 260H660" stroke="#D8DCD3" stroke-width="1"/>
+  <!-- Top-down tank hull -->
+  <g transform="translate(400 260) rotate(-24)">
+    <!-- Tracks -->
+    <rect x="-56" y="-86" width="22" height="172" rx="4" fill="#F5F6F2" stroke="#16191A" stroke-width="2"/>
+    <rect x="34" y="-86" width="22" height="172" rx="4" fill="#F5F6F2" stroke="#16191A" stroke-width="2"/>
+    <g stroke="#D8DCD3" stroke-width="1.5">
+      <path d="M-56 -64H-34M-56 -42H-34M-56 -20H-34M-56 2H-34M-56 24H-34M-56 46H-34M-56 68H-34"/>
+      <path d="M34 -64H56M34 -42H56M34 -20H56M34 2H56M34 24H56M34 46H56M34 68H56"/>
+    </g>
+    <!-- Main chassis -->
+    <rect x="-34" y="-76" width="68" height="152" rx="4" fill="#FFFFFF" stroke="#16191A" stroke-width="2"/>
+    <!-- Engine deck slats -->
+    <path d="M-22 32H22M-22 44H22M-22 56H22" stroke="#5E665F" stroke-width="1.5"/>
+    <!-- Turret + barrel -->
+    <path d="M0 -18V-148" stroke="#2F5238" stroke-width="8" stroke-linecap="round"/>
+    <path d="M0 -148V-162" stroke="#16191A" stroke-width="10" stroke-linecap="butt"/>
+    <path d="M-24 -28C-24 -48 24 -48 24 -28L20 18C20 30 -20 30 -20 18Z" fill="#2F5238" stroke="#16191A" stroke-width="2"/>
+    <circle cx="-7" cy="-8" r="7" fill="#FFFFFF" stroke="#16191A" stroke-width="1.5"/>
+    <circle cx="9" cy="-4" r="4" fill="#B9873F"/>
+  </g>
+  <!-- Trajectory vector -->
+  <path d="M332 108L298 32" stroke="#B9873F" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="298" cy="32" r="4" fill="#B9873F"/>
+  <!-- Corner registration ticks -->
+  <path d="M24 36V24H36M764 24H776V36M24 464V476H36M764 476H776V464" stroke="#5E665F" stroke-width="1.5"/>
+</svg>

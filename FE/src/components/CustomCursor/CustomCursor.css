@@ -1,0 +1,129 @@
+/* Hide default system cursor strictly on fine-pointer desktops when custom cursor is active,
+   preserving native I-beam cursor over text inputs so text selection stays natural */
+:root.has-custom-cursor,
+:root.has-custom-cursor a,
+:root.has-custom-cursor button,
+:root.has-custom-cursor select,
+:root.has-custom-cursor [role='button'] {
+  cursor: none !important;
+}
+
+:root.has-custom-cursor input[type='text'],
+:root.has-custom-cursor input[type='search'],
+:root.has-custom-cursor input[type='email'],
+:root.has-custom-cursor textarea,
+:root.has-custom-cursor [contenteditable='true'] {
+  cursor: text !important;
+}
+
+/* Separate soft blurred luminous white glow layer */
+.devatlas-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(215, 232, 255, 0.2) 45%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  filter: blur(7px);
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 160ms ease-out,
+    width 180ms ease-out,
+    height 180ms ease-out,
+    margin 180ms ease-out,
+    background 180ms ease-out;
+}
+
+.devatlas-cursor-glow[data-visible='true'] {
+  opacity: 0.78;
+}
+
+.devatlas-cursor-glow[data-mode='hover'] {
+  width: 44px;
+  height: 44px;
+  margin-left: -18px;
+  margin-top: -18px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(130, 185, 255, 0.28) 48%,
+    rgba(255, 255, 255, 0) 76%
+  );
+}
+
+.devatlas-cursor-glow[data-mode='text'] {
+  opacity: 0 !important;
+}
+
+/* Minimal translucent rounded white triangular pointer */
+.devatlas-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin-left: -2px;
+  margin-top: -2px;
+  color: rgba(255, 255, 255, 0.92);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.45));
+  transition:
+    opacity 140ms ease-out,
+    color 160ms ease-out;
+}
+
+.devatlas-cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+.devatlas-cursor[data-mode='text'] {
+  opacity: 0 !important;
+}
+
+.devatlas-cursor__svg {
+  display: block;
+  transform-origin: 2px 2px;
+  transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.devatlas-cursor[data-mode='hover'] .devatlas-cursor__svg {
+  transform: scale(1.2);
+}
+
+.devatlas-cursor[data-pressed='true'] .devatlas-cursor__svg {
+  transform: scale(0.92);
+}
+
+/* High-contrast adaptive ink when cursor glides over pure white Production workspace */
+:root[data-nav-theme='light'] .devatlas-cursor {
+  color: rgba(15, 18, 26, 0.9);
+  filter: drop-shadow(0 1px 4px rgba(15, 18, 26, 0.22));
+}
+
+:root[data-nav-theme='light'] .devatlas-cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(15, 18, 26, 0.08) 48%,
+    rgba(15, 18, 26, 0) 76%
+  );
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .devatlas-cursor,
+  .devatlas-cursor-glow {
+    display: none !important;
+  }
+}

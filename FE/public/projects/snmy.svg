@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <rect width="800" height="500" fill="#16191A"/>
+  <!-- Subtle orbital rings -->
+  <circle cx="400" cy="256" r="196" stroke="#2A302E" stroke-width="1"/>
+  <circle cx="400" cy="256" r="142" stroke="#2A302E" stroke-width="1" stroke-dasharray="3 6"/>
+  <circle cx="400" cy="256" r="88" stroke="#2A302E" stroke-width="1"/>
+  <!-- Starfield points -->
+  <g fill="#F5F6F2" opacity="0.45">
+    <circle cx="96" cy="78" r="1.5"/><circle cx="164" cy="132" r="2"/><circle cx="212" cy="68" r="1.5"/>
+    <circle cx="118" cy="364" r="1.5"/><circle cx="182" cy="422" r="2"/><circle cx="268" cy="442" r="1.5"/>
+    <circle cx="628" cy="84" r="2"/><circle cx="708" cy="126" r="1.5"/><circle cx="672" cy="204" r="1.5"/>
+    <circle cx="694" cy="378" r="2"/><circle cx="614" cy="432" r="1.5"/><circle cx="532" cy="76" r="1.5"/>
+  </g>
+  <!-- Shooting star -->
+  <path d="M120 112L194 148" stroke="#D8DCD3" stroke-width="1.2" opacity="0.55"/>
+  <circle cx="194" cy="148" r="2.5" fill="#F5F6F2"/>
+  <!-- Geometric heart curve -->
+  <path d="M400 356C332 308 272 260 272 198C272 154 306 124 344 124C372 124 391 140 400 158C409 140 428 124 456 124C494 124 528 154 528 198C528 260 468 308 400 356Z" stroke="#B9873F" stroke-width="2"/>
+  <path d="M400 332C344 292 296 250 296 200C296 166 322 144 350 144C374 144 392 158 400 174C408 158 426 144 450 144C478 144 504 166 504 200C504 250 456 292 400 332Z" stroke="#2F5238" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <!-- Firefly nodes along contour -->
+  <g fill="#B9873F">
+    <circle cx="400" cy="356" r="4"/>
+    <circle cx="294" cy="242" r="3.5"/>
+    <circle cx="272" cy="198" r="4"/>
+    <circle cx="344" cy="124" r="3.5"/>
+    <circle cx="400" cy="158" r="3.5"/>
+    <circle cx="456" cy="124" r="3.5"/>
+    <circle cx="528" cy="198" r="4"/>
+    <circle cx="506" cy="242" r="3.5"/>
+  </g>
+  <!-- Radial firework burst -->
+  <g stroke="#F5F6F2" stroke-width="1.2" opacity="0.65" transform="translate(612 152)">
+    <path d="M0 -24V-10M0 10V24M-24 0H-10M10 0H24M-17 -17L-7 -7M7 7L17 17M17 -17L7 -7M-7 7L-17 17"/>
+    <circle cx="0" cy="0" r="3" fill="#B9873F" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,225 @@
+.repo-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'index head aside'
+    'index body aside';
+  gap: 0.25rem 1.25rem;
+  align-items: start;
+  padding: 0.875rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.repo-row:hover,
+.repo-row:focus-within {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.repo-row:hover .repo-row__link {
+  color: var(--pine);
+}
+
+.repo-row__index {
+  grid-area: index;
+  padding-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.repo-row__head {
+  grid-area: head;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.repo-row__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.repo-row__link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Stretched link makes the whole row open GitHub cleanly */
+.repo-row__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+}
+
+.repo-row__link:hover {
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.repo-row__link:focus-visible {
+  outline: none;
+}
+
+.repo-row__link:focus-visible::after {
+  outline: 2px solid var(--pine);
+  outline-offset: -2px;
+}
+
+.repo-row__badge {
+  padding: 0.05rem 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-xs);
+}
+
+.repo-row__body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.repo-row__desc {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.repo-row__desc--empty {
+  color: var(--muted);
+}
+
+.repo-row__topics,
+.repo-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repo-row__topics {
+  gap: 0.35rem;
+}
+
+.repo-row__topics li {
+  padding: 0.06rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--pine);
+  background: var(--pine-soft);
+  border-radius: var(--radius-xs);
+}
+
+.repo-row__aside {
+  grid-area: aside;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.15rem;
+  padding-top: 0.125rem;
+}
+
+.repo-row__meta {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 0.9rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.repo-row__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.repo-row__dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 25, 26, 0.15);
+  flex: none;
+}
+
+.repo-row__details {
+  position: relative; /* sits above stretched GitHub link */
+  z-index: 1;
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.repo-row__details:hover {
+  color: var(--pine-strong);
+}
+
+.repo-row__details:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+@media (max-width: 768px) {
+  .repo-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'index head'
+      'body body'
+      'aside aside';
+    gap: 0.4rem 0.65rem;
+    padding: 0.85rem 0;
+    margin: 0;
+  }
+
+  .repo-row:hover,
+  .repo-row:focus-within {
+    background: transparent;
+  }
+
+  .repo-row__aside {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    padding-top: 0.1rem;
+  }
+
+  .repo-row__meta {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo-row {
+    transition: none;
+  }
+}

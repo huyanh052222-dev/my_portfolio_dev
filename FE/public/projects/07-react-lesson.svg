@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <rect width="800" height="500" fill="#FFFFFF"/>
+  <!-- Outer frame -->
+  <rect x="72" y="52" width="656" height="396" rx="8" fill="#F5F6F2" stroke="#D8DCD3" stroke-width="1.5"/>
+  <!-- Toolbar -->
+  <rect x="96" y="76" width="320" height="36" rx="4" fill="#FFFFFF" stroke="#D8DCD3" stroke-width="1.5"/>
+  <circle cx="116" cy="94" r="6" stroke="#5E665F" stroke-width="1.5"/>
+  <path d="M121 99L126 104" stroke="#5E665F" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="138" y="90" width="128" height="8" rx="2" fill="#D8DCD3"/>
+  <rect x="432" y="76" width="120" height="36" rx="4" fill="#FFFFFF" stroke="#D8DCD3" stroke-width="1.5"/>
+  <rect x="454" y="90" width="76" height="8" rx="2" fill="#D8DCD3"/>
+  <rect x="568" y="76" width="136" height="36" rx="4" fill="#2F5238"/>
+  <rect x="598" y="90" width="76" height="8" rx="2" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Virtualized window bracket -->
+  <rect x="96" y="132" width="608" height="236" rx="4" fill="#FFFFFF" stroke="#2F5238" stroke-width="1.5"/>
+  <rect x="692" y="148" width="4" height="72" rx="2" fill="#2F5238"/>
+
+  <!-- Visible list rows -->
+  <g>
+    <circle cx="128" cy="172" r="14" fill="#E6EAE1"/>
+    <rect x="158" y="162" width="144" height="8" rx="2" fill="#16191A"/>
+    <rect x="158" y="178" width="212" height="6" rx="2" fill="#D8DCD3"/>
+    <rect x="580" y="164" width="84" height="16" rx="4" fill="#F5F6F2" stroke="#D8DCD3"/>
+    <line x1="112" y1="204" x2="676" y2="204" stroke="#E6EAE1"/>
+
+    <circle cx="128" cy="236" r="14" fill="#2F5238" opacity="0.16"/>
+    <rect x="158" y="226" width="168" height="8" rx="2" fill="#16191A"/>
+    <rect x="158" y="242" width="188" height="6" rx="2" fill="#D8DCD3"/>
+    <rect x="580" y="228" width="84" height="16" rx="4" fill="#2F5238" opacity="0.12" stroke="#2F5238"/>
+    <line x1="112" y1="268" x2="676" y2="268" stroke="#E6EAE1"/>
+
+    <circle cx="128" cy="300" r="14" fill="#E6EAE1"/>
+    <rect x="158" y="290" width="128" height="8" rx="2" fill="#16191A"/>
+    <rect x="158" y="306" width="228" height="6" rx="2" fill="#D8DCD3"/>
+    <rect x="580" y="292" width="84" height="16" rx="4" fill="#F5F6F2" stroke="#D8DCD3"/>
+    <line x1="112" y1="332" x2="676" y2="332" stroke="#E6EAE1"/>
+
+    <!-- Buffer row hint -->
+    <rect x="112" y="344" width="564" height="12" rx="2" fill="#F5F6F2"/>
+  </g>
+
+  <!-- Paged footer -->
+  <rect x="96" y="388" width="112" height="8" rx="2" fill="#5E665F" opacity="0.45"/>
+  <rect x="576" y="384" width="28" height="18" rx="4" fill="#FFFFFF" stroke="#D8DCD3"/>
+  <rect x="612" y="384" width="28" height="18" rx="4" fill="#2F5238"/>
+  <rect x="648" y="384" width="28" height="18" rx="4" fill="#FFFFFF" stroke="#D8DCD3"/>
+  <circle cx="696" cy="393" r="4" fill="#B9873F"/>
+</svg>

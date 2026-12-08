@@ -1,0 +1,178 @@
+.commit-activity-bar {
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.commit-activity-bar__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.commit-activity-bar__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.commit-activity-bar__pill svg {
+  color: var(--accent-signal);
+}
+
+.commit-activity-bar__pill strong {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.commit-activity-bar__note {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.48;
+}
+
+.commit-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.commit-skeleton__row {
+  height: 54px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-panel-raised);
+}
+
+.commit-list {
+  list-style: none;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.commit-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.commit-row:last-child {
+  border-bottom: none;
+}
+
+.commit-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.commit-row__message {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.42;
+  word-break: break-word;
+}
+
+.commit-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+.commit-row__author {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--ink-secondary);
+}
+
+.commit-row__avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.commit-row__sep {
+  opacity: 0.5;
+}
+
+.commit-row__sha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.24rem 0.52rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.commit-row__sha:hover {
+  border-color: var(--accent-signal-border);
+  color: var(--accent-signal);
+}
+
+.commit-list__more {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.commit-list__more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+  font-size: 0.81rem;
+  font-weight: 500;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.commit-list__more-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.commit-list__more-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.commit-list__spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@media (max-width: 560px) {
+  .commit-row {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+}

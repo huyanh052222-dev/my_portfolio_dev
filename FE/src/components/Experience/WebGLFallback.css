@@ -1,0 +1,78 @@
+.webgl-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: clamp(1rem, 6vw, 5rem);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+}
+
+.webgl-fallback__device {
+  width: min(460px, 44vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.webgl-fallback__screen {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px 10px 3px 3px;
+  border: 2px solid #2b3240;
+  background: #0b0d12;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.webgl-fallback__chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #12151c;
+  border-bottom: 1px solid #1f2530;
+}
+
+.webgl-fallback__chrome span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2e3545;
+}
+
+.webgl-fallback__chrome small {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.webgl-fallback__code {
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.webgl-fallback__accent {
+  color: var(--accent-signal);
+}
+
+.webgl-fallback__base {
+  width: 108%;
+  height: 12px;
+  border-radius: 2px 2px 8px 8px;
+  background: linear-gradient(180deg, #2a303c, #171b22);
+  border: 1px solid #303746;
+}
+
+@media (max-width: 900px) {
+  .webgl-fallback {
+    display: none;
+  }
+}

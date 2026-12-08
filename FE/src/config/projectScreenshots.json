@@ -1,0 +1,50 @@
+{
+  "huyanh052222-dev/game-test": {
+    "liveUrl": "https://game-test-wheat.vercel.app/",
+    "coverImage": "/screenshots/game-test.jpg",
+    "screenshotStatus": "completed",
+    "lastCapturedAt": "2026-12-07T09:16:39.990Z",
+    "imageSource": "automatic",
+    "error": null
+  },
+  "huyanh052222-dev/07-react-lesson": {
+    "liveUrl": "https://07-react-lesson.vercel.app/",
+    "coverImage": "/screenshots/07-react-lesson.jpg",
+    "screenshotStatus": "completed",
+    "lastCapturedAt": "2026-12-07T09:16:43.513Z",
+    "imageSource": "automatic",
+    "error": null
+  },
+  "huyanh052222-dev/snmy": {
+    "liveUrl": "https://snmy-two.vercel.app/",
+    "coverImage": "/screenshots/snmy.jpg",
+    "screenshotStatus": "completed",
+    "lastCapturedAt": "2026-12-07T09:16:45.733Z",
+    "imageSource": "automatic",
+    "error": null
+  },
+  "production/game-test": {
+    "liveUrl": "https://game-test-wheat.vercel.app/",
+    "coverImage": "/screenshots/production-game-test.jpg",
+    "screenshotStatus": "completed",
+    "lastCapturedAt": "2026-12-07T09:16:31.200Z",
+    "imageSource": "automatic",
+    "error": null
+  },
+  "production/07-react-lesson": {
+    "liveUrl": "https://07-react-lesson.vercel.app/",
+    "coverImage": "/screenshots/production-07-react-lesson.jpg",
+    "screenshotStatus": "completed",
+    "lastCapturedAt": "2026-12-07T09:16:35.440Z",
+    "imageSource": "automatic",
+    "error": null
+  },
+  "production/snmy": {
+    "liveUrl": "https://snmy-two.vercel.app/",
+    "coverImage": "/screenshots/production-snmy.jpg",
+    "screenshotStatus": "completed",
+    "lastCapturedAt": "2026-12-07T09:16:37.830Z",
+    "imageSource": "automatic",
+    "error": null
+  }
+}

@@ -1,0 +1,4 @@
+.field__control--select {
+  min-width: 11rem;
+  cursor: pointer;
+}
