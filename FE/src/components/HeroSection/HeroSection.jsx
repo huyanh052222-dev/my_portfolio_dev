@@ -1,43 +1,16 @@
-import { Component, lazy, Suspense, useState } from 'react';
 import './HeroSection.css';
-
-const StaticScene = lazy(() => import('../Experience/StaticScene'));
 
 const GITHUB_HANDLE = 'huyanh052222-dev';
 const GITHUB_URL = `https://github.com/${GITHUB_HANDLE}`;
 
-function canUseScene() {
-  if (typeof window === 'undefined') return false;
-  try {
-    if (window.matchMedia('(prefers-reduced-data: reduce)').matches) return false;
-    const c = document.createElement('canvas');
-    return Boolean(c.getContext('webgl2') || c.getContext('webgl'));
-  } catch {
-    return false;
-  }
-}
-
-class SceneBoundary extends Component {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
 export function HeroSection({ profile }) {
-  const [sceneEnabled] = useState(canUseScene);
   const handle = profile?.login || GITHUB_HANDLE;
 
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <div className="hero__inner">
         <div className="hero__copy">
-          <p className="hero__tag">SOFTWARE ENGINEER / FRONTEND DEVELOPER</p>
+          <p className="hero__tag">SOFTWARE ENGINEER / FULLSTACK DEVELOPER</p>
 
           <h1 id="hero-title" className="hero__title">
             DEVATLAS
@@ -82,24 +55,18 @@ export function HeroSection({ profile }) {
         </div>
 
         <figure className="hero__figure">
-          <div
-            className="hero__frame"
-            role="img"
-            aria-label="A closed Space Black laptop on an oak desk with a green cutting mat, lit by low golden sunlight."
-          >
-            {sceneEnabled && (
-              <div className="hero__canvas" aria-hidden="true">
-                <SceneBoundary>
-                  <Suspense fallback={null}>
-                    <StaticScene />
-                  </Suspense>
-                </SceneBoundary>
-              </div>
-            )}
+          <div className="hero__frame">
+            <img
+              src="/hero-workspace.jpg"
+              alt="Sunlit wooden engineering desk with a closed laptop, coffee cup, notebook, and desk lamp"
+              className="hero__photo"
+              loading="eager"
+              decoding="async"
+            />
           </div>
           <figcaption className="hero__caption">
             <span>FIG. 01 — WORKSPACE</span>
-            <span>STATIC 3D</span>
+            <span>PHOTOGRAPH</span>
           </figcaption>
         </figure>
       </div>

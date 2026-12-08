@@ -32,17 +32,17 @@
  */
 export const PRODUCTIONS = [
   {
-    id: 'game-test',
+    id: 'Historia',
     name: 'Historia - Vietnam History Discovery',
     description:
-      'A top-down tank game that runs in the browser, built with plain HTML, CSS and JavaScript.',
+      'Discovery History of Vietnam easier and faster.',
     liveUrl: 'https://game-test-wheat.vercel.app',
     repos: ['huyanh052222-dev/Historia'],
     // OWNER_TODO: fill in your role and key responsibilities (omitted from UI while empty)
     role: '',
     responsibilities: [],
     stack: ['JavaScript', 'HTML', 'CSS'],
-    status: 'live',
+    status: 'maintenance',
     order: 1,
     featured: true,
     coverImage: null,
@@ -64,17 +64,17 @@ export const PRODUCTIONS = [
     coverImage: null,
   },
   {
-    id: 'snmy',
-    name: 'Firefly Heart',
+    id: 'Manage_University_Club',
+    name: 'Manage Club University',
     description:
-      'An interactive canvas animation with a starfield, fireworks and a heart that pulses to music.',
-    liveUrl: 'https://snmy-two.vercel.app',
-    repos: ['huyanh052222-dev/SNMY'],
+      'Operational dashboard for a student-oriented café, designed with a bright and warm aesthetic, featuring illustrative data.',
+    liveUrl: 'https://manage-university-club.vercel.app/',
+    repos: ['huyanh052222-dev/Manage_University_Club'],
     // OWNER_TODO: fill in your role and key responsibilities (omitted from UI while empty)
     role: '',
     responsibilities: [],
     stack: ['JavaScript', 'Canvas', 'CSS'],
-    status: 'live',
+    status: 'maintenance',
     order: 3,
     featured: true,
     coverImage: null,

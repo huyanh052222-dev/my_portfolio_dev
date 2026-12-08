@@ -164,21 +164,18 @@
   background: var(--ink, #171717); /* flat monochrome fallback when WebGL is off or data is saved */
 }
 
-.hero__canvas {
-  position: absolute;
-  inset: 0;
+.hero__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   filter: grayscale(100%) contrast(1.06);
   transition: filter 240ms ease;
 }
 
-.hero__frame:hover .hero__canvas {
+.hero__frame:hover .hero__photo {
   filter: grayscale(0%) contrast(1.02);
-}
-
-.hero__canvas canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
 }
 
 .hero__caption {
