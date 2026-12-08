@@ -4,9 +4,10 @@
 export const SITE_CONTENT = {
   profile: {
     name: 'Huy Anh',
-    handle: 'huyanh052222-dev',
-    role: 'Software developer',
+    handle: '@huyanh052222-dev',
+    role: 'Software Engineer / Frontend Developer',
     focus: 'Frontend & Web Platform',
+    portrait: '/hero-portrait.png',
     bio: 'I am a software developer focused on building clean, maintainable web interfaces, and on growing my engineering depth across the frontend and the wider web platform.',
     // OWNER_TODO: optional longer personal paragraph.
     extraBio: '',
@@ -14,7 +15,24 @@ export const SITE_CONTENT = {
   interests: [
     'Component-driven UI architecture and predictable state management',
     'Interactive web applications, browser APIs and rendering performance',
-    'Practical tooling and clean, readable codebases',
+    'Practical tooling, clean codebases, and full-stack web fundamentals',
+  ],
+  technicalFocus: [
+    {
+      index: '01',
+      title: 'Interface & State',
+      text: 'Building accessible, responsive React applications with predictable state and clean component boundaries.',
+    },
+    {
+      index: '02',
+      title: 'Web Platform & Graphics',
+      text: 'Working directly with browser APIs, CSS layout systems, SVG, and real-time 3D rendering with Three.js.',
+    },
+    {
+      index: '03',
+      title: 'Backend & Systems Growth',
+      text: 'Expanding into API design, relational data modeling, and core software engineering practices.',
+    },
   ],
   technologies: [
     { group: 'Interface', items: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS3'] },
@@ -23,23 +41,27 @@ export const SITE_CONTENT = {
   ],
   engineering: {
     intro:
-      'Areas of technical interest, current stack, learning progression, and the principles guiding how I build.',
-    interests: [
+      'Core engineering areas I practice and study—framed honestly as active focus and learning directions.',
+    areas: [
       {
-        title: 'Frontend architecture',
-        text: 'Structuring components, data flow, and state so a codebase stays easy to reason about and change.',
+        index: '01',
+        title: 'Frontend Architecture',
+        text: 'Structuring components, data flow, and client state so web interfaces stay predictable, accessible, and easy to change.',
       },
       {
-        title: 'Rendering & performance',
-        text: 'Understanding how the browser parses, lays out, and paints interfaces so interactions remain responsive.',
+        index: '02',
+        title: 'Backend Development',
+        text: 'Learning service boundaries, RESTful API design, authentication flows, and server-side request handling.',
       },
       {
-        title: 'Systems fundamentals',
-        text: 'Strengthening foundations in networking, data structures, and how software executes beneath the framework.',
+        index: '03',
+        title: 'Database Design',
+        text: 'Studying relational schemas, normalized data modeling, indexing basics, and clean separation between config and persistence.',
       },
       {
-        title: 'Accessibility & quality',
-        text: 'Semantic markup, keyboard navigation, contrast discipline, and testing habits that make UIs dependable.',
+        index: '04',
+        title: 'Software Engineering',
+        text: 'Practicing modular code organization, honest documentation, automated verification, and steady iteration.',
       },
     ],
     stack: [
@@ -48,61 +70,28 @@ export const SITE_CONTENT = {
         items: ['React', 'JavaScript (ES6+)', 'HTML5', 'CSS Grid & Flexbox', 'React Router'],
       },
       {
-        group: 'Graphics & 3D',
-        items: ['Three.js', 'React Three Fiber', 'GLSL Shaders', 'SVG'],
+        group: 'Backend & Data',
+        items: ['REST APIs', 'Node.js Tooling', 'JSON / Config Schemas', 'Relational Modeling (Learning)'],
       },
       {
-        group: 'Tooling & Workflow',
-        items: ['Vite', 'Git', 'GitHub', 'ESLint', 'Playwright'],
+        group: 'Graphics & Tooling',
+        items: ['Three.js', 'React Three Fiber', 'GLSL', 'Vite', 'Git & GitHub', 'Playwright'],
       },
     ],
-    journey: [
-      {
-        stage: '01',
-        title: 'Foundation — Web Standards & Core JS',
-        text: 'Started with semantic HTML, modern CSS layout systems, and core JavaScript fundamentals—DOM APIs, asynchronous flows, and clean module structure.',
-      },
-      {
-        stage: '02',
-        title: 'Interactive UI — React & 3D Graphics',
-        text: 'Moved into component-driven interfaces with React, state management, REST API integration, and real-time 3D scenes with Three.js and GLSL.',
-      },
-      {
-        stage: '03',
-        title: 'Engineering Depth — Architecture & Systems',
-        text: 'Currently deepening knowledge in frontend architecture, rendering performance, accessibility, automated browser verification, and systems fundamentals.',
-      },
-    ],
-    principles: [
-      {
-        index: '01',
-        title: 'Clarity over cleverness',
-        text: 'Keep interfaces clear, state predictable, and complexity justified. Code is read far more often than it is written.',
-      },
-      {
-        index: '02',
-        title: 'Honest separation of concerns',
-        text: 'Keep configuration, API fetching, and presentation decoupled so each layer can evolve independently.',
-      },
-      {
-        index: '03',
-        title: 'Accessible by default',
-        text: 'Semantic landmarks, real labels, visible focus rings, and reduced-motion support belong in the foundation, not an afterthought.',
-      },
-      {
-        index: '04',
-        title: 'Steady, verified iteration',
-        text: 'Favor working software, real browser checks across viewports, and honest documentation over premature abstraction.',
-      },
+    learningInterests: [
+      'Browser rendering pipeline, layout performance, and memory discipline',
+      'API resilience, caching strategies, and clean error boundaries',
+      'Keyboard accessibility, semantic landmarks, and contrast systems',
+      'End-to-end browser testing and reproducible build workflows',
     ],
   },
   contact: {
     // OWNER_TODO: add a public email address to show a mailto link.
     email: '',
     links: [
+      { id: 'github', label: 'GitHub', href: 'https://github.com/huyanh052222-dev' },
       { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/anh.huy.707817' },
       { id: 'zalo', label: 'Zalo', href: 'https://zalo.me/0769630189' },
-      { id: 'github', label: 'GitHub', href: 'https://github.com/huyanh052222-dev' },
     ],
     // OWNER_TODO: add a LinkedIn URL to show a link.
     linkedin: '',

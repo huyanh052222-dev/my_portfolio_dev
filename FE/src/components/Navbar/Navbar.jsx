@@ -108,7 +108,7 @@ export function Navbar() {
           onClick={() => setMenuOpen(false)}
         >
           <span className="navbar__dot" aria-hidden="true" />
-          <span className="navbar__wordmark">DevAtlas</span>
+          <span className="navbar__wordmark">DEVATLAS</span>
           <span className="navbar__tag" aria-hidden="true">
             INDEX
           </span>

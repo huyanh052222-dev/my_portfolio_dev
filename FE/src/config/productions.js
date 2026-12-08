@@ -33,11 +33,11 @@
 export const PRODUCTIONS = [
   {
     id: 'game-test',
-    name: 'T-34-85 Tank Simulator',
+    name: 'Historia - Vietnam History Discovery',
     description:
       'A top-down tank game that runs in the browser, built with plain HTML, CSS and JavaScript.',
     liveUrl: 'https://game-test-wheat.vercel.app',
-    repos: ['huyanh052222-dev/game-test'],
+    repos: ['huyanh052222-dev/Historia'],
     // OWNER_TODO: fill in your role and key responsibilities (omitted from UI while empty)
     role: '',
     responsibilities: [],

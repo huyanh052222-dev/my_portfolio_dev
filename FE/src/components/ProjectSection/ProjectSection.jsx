@@ -73,14 +73,17 @@ export function ProjectSection({
     <section
       ref={sectionRef}
       id="repositories"
-      className="section-band project-section"
+      className="section-band section-band--dark project-section"
       aria-labelledby="repositories-heading"
     >
       <div className="container">
         <header className="section-header">
-          <span className="section-index">03 / REPOSITORIES</span>
-          <h2 id="repositories-heading" className="section-title">
-            Repositories
+          <span className="section-marker">03 / ARCHIVE</span>
+          <h2
+            id="repositories-heading"
+            className="section-title section-title--condensed"
+          >
+            REPOSITORIES
           </h2>
           <p className="section-lead">
             Public GitHub repositories, synced live from huyanh052222-dev.

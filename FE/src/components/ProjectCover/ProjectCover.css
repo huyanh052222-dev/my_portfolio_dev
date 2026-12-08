@@ -3,15 +3,15 @@
   width: 100%;
   overflow: hidden;
   background: var(--surface, #ffffff);
-  border: 1px solid var(--rule, #d8dcd3);
-  border-radius: 4px;
+  border: 1px solid var(--rule, #d6d3cb);
+  border-radius: var(--radius-xs, 2px);
   aspect-ratio: 16 / 9;
 }
 
 .project-cover--hero {
   aspect-ratio: 16 / 9;
   max-height: 400px;
-  border-radius: 8px;
+  border-radius: var(--radius-md, 4px);
 }
 
 .project-cover__img {

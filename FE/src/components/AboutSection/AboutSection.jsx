@@ -2,56 +2,83 @@ import { SITE_CONTENT } from '../../config/siteContent';
 import './AboutSection.css';
 
 export function AboutSection() {
-  const { profile, interests, technologies } = SITE_CONTENT;
+  const { profile, interests, technicalFocus } = SITE_CONTENT;
 
   const specs = [
+    { label: 'Name', value: profile.name },
     { label: 'Handle', value: profile.handle, mono: true },
     { label: 'Role', value: profile.role },
-    { label: 'Focus', value: profile.focus },
   ];
 
   return (
-    <section id="about" className="section-band about" aria-labelledby="about-heading">
-      <div className="container about__grid">
-        <aside className="about__aside">
-          <div className="about__header">
-            <span className="section-index">01 / PROFILE</span>
-            <h2 id="about-heading" className="section-title">About</h2>
-          </div>
+    <section
+      id="about"
+      className="section-band section-band--dark about"
+      aria-labelledby="about-heading"
+    >
+      <div className="container">
+        <header className="section-header about__header">
+          <span className="section-marker">01 / PROFILE</span>
+          <h2 id="about-heading" className="section-title--condensed">
+            About
+          </h2>
+        </header>
 
-          <dl className="about__spec" aria-label="Profile summary">
-            {specs.map(({ label, value, mono }) => (
-              <div key={label} className="about__spec-row">
-                <dt>{label}</dt>
-                <dd className={mono ? 'about__spec-mono' : undefined}>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
+        <div className="about__grid">
+          <aside className="about__aside">
+            <figure className="about__portrait-frame">
+              <img
+                src={profile.portrait}
+                alt={`Portrait of ${profile.name}`}
+                className="about__portrait"
+                loading="lazy"
+              />
+              <figcaption className="about__portrait-caption">
+                <span>PORTRAIT · {profile.name.toUpperCase()}</span>
+                <span>{profile.handle}</span>
+              </figcaption>
+            </figure>
 
-        <div className="about__body">
-          <p className="about__lead">{profile.bio}</p>
-          {profile.extraBio && <p className="about__text">{profile.extraBio}</p>}
-
-          <div className="about__block">
-            <h3 className="about__subtitle">Engineering interests</h3>
-            <ul className="about__list">
-              {interests.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="about__block">
-            <h3 className="about__subtitle">Core stack</h3>
-            <dl className="about__tech">
-              {technologies.map(({ group, items }) => (
-                <div key={group} className="about__tech-row">
-                  <dt>{group}</dt>
-                  <dd>{items.join(' · ')}</dd>
+            <dl className="about__spec" aria-label="Profile metadata">
+              {specs.map(({ label, value, mono }) => (
+                <div key={label} className="about__spec-row">
+                  <dt>{label}</dt>
+                  <dd className={mono ? 'about__spec-mono' : undefined}>{value}</dd>
                 </div>
               ))}
             </dl>
+          </aside>
+
+          <div className="about__body">
+            <p className="about__lead">{profile.bio}</p>
+            {profile.extraBio && <p className="about__text">{profile.extraBio}</p>}
+
+            <div className="about__block">
+              <h3 className="about__subtitle">Engineering Interests</h3>
+              <ol className="about__list">
+                {interests.map((item, idx) => (
+                  <li key={item} className="about__list-item">
+                    <span className="about__idx">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="about__list-text">{item}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="about__block">
+              <h3 className="about__subtitle">Technical Focus</h3>
+              <ol className="about__focus-list">
+                {technicalFocus.map(({ index, title, text }) => (
+                  <li key={index} className="about__focus-item">
+                    <span className="about__idx">{index}</span>
+                    <div>
+                      <h4 className="about__focus-title">{title}</h4>
+                      <p className="about__focus-text">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </div>

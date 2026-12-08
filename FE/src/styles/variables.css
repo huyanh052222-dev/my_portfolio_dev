@@ -1,22 +1,35 @@
 :root {
-  /* Core palette — Swiss Editorial × Engineering Studio */
-  --ink: #141715;
-  --paper: #f5f6f2;
+  /* Core palette — Swiss Editorial (Warm Paper + Charcoal + Editorial Yellow) */
+  --paper: #f4f2ec;
+  --ink: #171717;
   --surface: #ffffff;
-  --surface-tint: #eef0ea;
-  --rule: #d4d9ce;
-  --rule-strong: #aeb6a6;
-  --muted: #565e57;
-  --pine: #264a32;
-  --pine-strong: #1b3624;
-  --pine-soft: rgba(38, 74, 50, 0.08);
+  --surface-tint: #eae7df;
+  --surface-dark: #1f1f1f;
+  --ink-dark: #f4f2ec;
+  --muted: #5a5852;
+  --muted-dark: #a6a39b;
+  --rule: #d6d3cb;
+  --rule-strong: #171717;
+  --rule-dark: #2e2e2e;
+
+  --accent: #e8c400;
+  --accent-ink: #171717;
+  --accent-strong: #d4b200;
+  --accent-soft: rgba(232, 196, 0, 0.16);
+
+  /* Remapped legacy accent aliases */
+  --pine: #e8c400;
+  --pine-strong: #d4b200;
+  --pine-soft: rgba(232, 196, 0, 0.16);
   --oak: #b58238;
 
   /* Semantic */
-  --error: #a63d3d;
-  --error-soft: rgba(166, 61, 61, 0.08);
+  --error: #b33a3a;
+  --error-soft: rgba(179, 58, 58, 0.1);
 
   /* Typography */
+  --font-condensed: 'Barlow Condensed', 'Plus Jakarta Sans', -apple-system,
+    BlinkMacSystemFont, sans-serif;
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
     'Segoe UI', sans-serif;
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
@@ -32,8 +45,8 @@
   --text-md: 1.0625rem;
   --text-lg: 1.25rem;
   --text-xl: clamp(1.5rem, 2.5vw, 2rem);
-  --text-2xl: clamp(1.85rem, 3.2vw, 2.5rem);
-  --text-3xl: clamp(2.6rem, 4.4vw, 4.25rem);
+  --text-2xl: clamp(2rem, 3.6vw, 2.75rem);
+  --text-3xl: clamp(2.75rem, 6vw, 4.75rem);
 
   /* Layout & spacing scale */
   --container-max: 1240px;
@@ -49,13 +62,13 @@
   --space-section: clamp(5rem, 9vw, 8.5rem);
   --section-space: var(--space-section);
 
-  /* Radius scale: 4 / 8 only */
-  --radius-xs: 4px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 8px;
-  --radius-xl: 8px;
-  --radius-pill: 4px;
+  /* Sharp Swiss radii */
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-pill: 2px;
 
   /* Motion */
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
@@ -64,7 +77,7 @@
   --duration-base: 220ms;
   --duration-slow: 360ms;
 
-  /* ---- Legacy aliases (unmigrated components) ---- */
+  /* ---- Legacy aliases (detail page & modals) ---- */
   --bg-canvas: var(--paper);
   --bg-panel: var(--surface);
   --bg-panel-raised: var(--surface);
@@ -75,22 +88,22 @@
   --ink-secondary: var(--muted);
   --ink-muted: var(--muted);
 
-  --accent-signal: var(--pine);
-  --accent-signal-soft: var(--pine-soft);
-  --accent-signal-border: rgba(38, 74, 50, 0.35);
-  --accent-violet: var(--pine);
-  --accent-ring: rgba(38, 74, 50, 0.3);
+  --accent-signal: var(--accent-ink);
+  --accent-signal-soft: var(--accent-soft);
+  --accent-signal-border: var(--rule-strong);
+  --accent-violet: var(--accent);
+  --accent-ring: var(--accent);
 
   --action-primary-bg: var(--ink);
-  --action-primary-hover: var(--pine);
+  --action-primary-hover: var(--accent);
   --action-primary-ink: var(--paper);
 
   --status-error: var(--error);
   --status-error-bg: var(--error-soft);
-  --status-error-border: rgba(166, 61, 61, 0.35);
+  --status-error-border: rgba(179, 58, 58, 0.35);
   --status-warning: var(--oak);
-  --status-ok: var(--pine);
-  --status-ok-soft: var(--pine-soft);
+  --status-ok: #264a32;
+  --status-ok-soft: rgba(38, 74, 50, 0.1);
 
   --border-hairline: var(--rule);
   --border-default: var(--rule);

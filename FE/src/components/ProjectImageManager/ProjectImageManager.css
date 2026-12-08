@@ -179,14 +179,16 @@
 }
 
 .pim-btn--primary {
-  background: var(--pine, #2f5238);
-  border-color: var(--pine, #2f5238);
-  color: #ffffff;
+  background: var(--accent, #e8c400);
+  border-color: var(--accent, #e8c400);
+  color: var(--accent-ink, #171717);
+  font-weight: 600;
 }
 
 .pim-btn--primary:hover:not(:disabled) {
-  background: var(--ink, #16191a);
-  border-color: var(--ink, #16191a);
+  background: var(--pine-strong, #d4b200);
+  border-color: var(--pine-strong, #d4b200);
+  color: var(--accent-ink, #171717);
 }
 
 .pim-hint {

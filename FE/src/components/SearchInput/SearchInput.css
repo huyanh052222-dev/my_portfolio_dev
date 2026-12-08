@@ -1,7 +1,7 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
   min-width: 0;
 }
 
@@ -12,7 +12,9 @@
 .field__label {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
 }
 
 .field__control {
@@ -21,24 +23,25 @@
   padding: 0 0.75rem;
   font: inherit;
   font-size: 0.9375rem;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
+  color: var(--ink-dark);
+  background: var(--surface-dark);
+  border: 1px solid var(--rule-dark);
+  border-radius: var(--radius-xs);
+  color-scheme: dark;
   transition: border-color var(--duration-fast) var(--ease-standard);
 }
 
 .field__control::placeholder {
-  color: var(--muted);
-  opacity: 0.8;
+  color: var(--muted-dark);
+  opacity: 0.85;
 }
 
 .field__control:hover {
-  border-color: var(--rule-strong);
+  border-color: var(--muted-dark);
 }
 
 .field__control:focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-color: var(--pine);
+  border-color: var(--accent);
 }

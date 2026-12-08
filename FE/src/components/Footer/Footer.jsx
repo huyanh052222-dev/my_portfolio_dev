@@ -5,8 +5,8 @@ import './Footer.css';
 function ZaloIcon() {
   return (
     <svg
-      width="18"
-      height="18"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -20,9 +20,9 @@ function ZaloIcon() {
 }
 
 const ICONS = {
-  facebook: <Facebook size={18} aria-hidden="true" />,
+  github: <Github size={20} aria-hidden="true" />,
+  facebook: <Facebook size={20} aria-hidden="true" />,
   zalo: <ZaloIcon />,
-  github: <Github size={18} aria-hidden="true" />,
 };
 
 export function Footer() {
@@ -36,11 +36,15 @@ export function Footer() {
   };
 
   return (
-    <footer id="contact" className="footer" aria-labelledby="contact-heading">
+    <footer
+      id="contact"
+      className="section-band section-band--dark footer"
+      aria-labelledby="contact-heading"
+    >
       <div className="container footer__grid">
         <div className="footer__header">
-          <span className="section-index">05 / CONTACT</span>
-          <h2 id="contact-heading" className="section-title">
+          <span className="section-marker">05 / CONTACT</span>
+          <h2 id="contact-heading" className="footer__display-title">
             Contact
           </h2>
           <p className="footer__intro">Reach me on any of these channels.</p>
@@ -48,7 +52,7 @@ export function Footer() {
 
         <address className="footer__links">
           <ul>
-            {contact.links.map(({ id, label, href }) => (
+            {contact.links.map(({ id, label, href }, idx) => (
               <li key={id}>
                 <a
                   href={href}
@@ -56,9 +60,12 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={`${label} (opens in a new tab)`}
                 >
-                  <span className="footer__link-label">
-                    {ICONS[id]}
-                    <span>{label}</span>
+                  <span className="footer__link-left">
+                    <span className="footer__link-idx">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="footer__link-icon">{ICONS[id]}</span>
+                    <span className="footer__link-name">{label}</span>
                   </span>
                   <span className="footer__link-meta">Open</span>
                 </a>
@@ -72,8 +79,8 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn (opens in a new tab)"
                 >
-                  <span className="footer__link-label">
-                    <span>LinkedIn</span>
+                  <span className="footer__link-left">
+                    <span className="footer__link-name">LinkedIn</span>
                   </span>
                   <span className="footer__link-meta">Open</span>
                 </a>
@@ -82,8 +89,8 @@ export function Footer() {
             {contact.email && (
               <li>
                 <a href={`mailto:${contact.email}`}>
-                  <span className="footer__link-label">
-                    <span>{contact.email}</span>
+                  <span className="footer__link-left">
+                    <span className="footer__link-name">{contact.email}</span>
                   </span>
                   <span className="footer__link-meta">Email</span>
                 </a>

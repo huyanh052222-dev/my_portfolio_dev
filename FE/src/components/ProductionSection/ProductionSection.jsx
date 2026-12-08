@@ -18,23 +18,24 @@ function formatIndex(index) {
   return String(index + 1).padStart(2, '0');
 }
 
-function ProductionShowcase({ item, index, lead, onManage }) {
+function ProductionSpread({ item, index, isDark, onManage }) {
   const statusInfo = STATUS_META[item.status] || STATUS_META.live;
   const repos = item.resolvedRepos || [];
   const showLiveDemo = Boolean(item.liveUrl);
   const singleRepo = repos.length === 1 ? repos[0] : null;
+  const themeClass = isDark
+    ? 'production-spread--dark'
+    : 'production-spread--light';
 
   return (
-    <article
-      className={`production-item${lead ? ' production-item--lead' : ''}`}
-    >
-      <div className="production-item__media">
+    <article className={`production-spread ${themeClass}`}>
+      <div className="production-spread__media">
         {showLiveDemo ? (
           <a
             href={item.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="production-item__media-link"
+            className="production-spread__media-link"
             aria-label={`Open ${item.name} live website (opens in a new tab)`}
           >
             <ProjectCover
@@ -54,9 +55,9 @@ function ProductionShowcase({ item, index, lead, onManage }) {
         )}
       </div>
 
-      <div className="production-item__body">
-        <div className="production-item__topbar">
-          <span className="production-item__index" aria-hidden="true">
+      <div className="production-spread__body">
+        <div className="production-spread__topbar">
+          <span className="production-spread__index" aria-hidden="true">
             {formatIndex(index)}
           </span>
           <span className={`production-status ${statusInfo.className}`}>
@@ -65,10 +66,10 @@ function ProductionShowcase({ item, index, lead, onManage }) {
           </span>
         </div>
 
-        <h3 className="production-item__title">{item.name}</h3>
+        <h3 className="production-spread__title">{item.name}</h3>
 
         {item.description && (
-          <p className="production-item__desc">{item.description}</p>
+          <p className="production-spread__desc">{item.description}</p>
         )}
 
         <dl className="production-spec">
@@ -77,7 +78,7 @@ function ProductionShowcase({ item, index, lead, onManage }) {
               <dt>Stack</dt>
               <dd>
                 <ul
-                  className="production-item__stack"
+                  className="production-spread__stack"
                   aria-label="Technology stack"
                 >
                   {item.stack.map((tag) => (
@@ -119,11 +120,11 @@ function ProductionShowcase({ item, index, lead, onManage }) {
           )}
 
           {item.responsibilities?.length > 0 && (
-            <div className="production-spec__row production-spec__row--block">
+            <div className="production-spec__row">
               <dt>Scope</dt>
               <dd>
                 <ul
-                  className="production-item__responsibilities"
+                  className="production-spread__responsibilities"
                   aria-label="Key responsibilities"
                 >
                   {item.responsibilities.map((entry) => (
@@ -135,7 +136,7 @@ function ProductionShowcase({ item, index, lead, onManage }) {
           )}
         </dl>
 
-        <div className="production-item__actions">
+        <div className="production-spread__actions">
           {showLiveDemo && (
             <a
               className="production-btn production-btn--primary"
@@ -180,20 +181,21 @@ export function ProductionSection() {
   });
   const [managedId, setManagedId] = useState(null);
 
+  const visibleProductions = productions.slice(0, 3);
   const managedProduction = managedId
-    ? productions.find((item) => item.id === managedId) || null
+    ? visibleProductions.find((item) => item.id === managedId) || null
     : null;
 
   return (
     <section
       id="production"
-      className="section-band production-section"
+      className="section-band section-band--light production-section"
       aria-labelledby="production-heading"
     >
       <div className="container">
         <header className="section-header">
-          <span className="section-index">02 / PRODUCTION</span>
-          <h2 id="production-heading" className="section-title">
+          <span className="section-marker">02 / FEATURED</span>
+          <h2 id="production-heading" className="section-title--condensed">
             Production
           </h2>
           <p className="section-lead">
@@ -208,7 +210,7 @@ export function ProductionSection() {
             role="status"
             aria-label="Loading production projects"
           >
-            <div className="production-skeleton__item production-skeleton__item--lead" />
+            <div className="production-skeleton__item" />
             <div className="production-skeleton__item" />
             <div className="production-skeleton__item" />
           </div>
@@ -216,19 +218,19 @@ export function ProductionSection() {
           <p className="production-empty" role="status">
             Production projects could not be loaded right now.
           </p>
-        ) : productions.length === 0 ? (
+        ) : visibleProductions.length === 0 ? (
           <p className="production-empty">
             No featured productions are configured yet. Add entries with{' '}
             <code>featured: true</code> in <code>src/config/productions.js</code>.
           </p>
         ) : (
-          <div className="production-grid">
-            {productions.map((item, index) => (
-              <ProductionShowcase
+          <div className="production-spreads">
+            {visibleProductions.map((item, index) => (
+              <ProductionSpread
                 key={item.id}
                 item={item}
                 index={index}
-                lead={index === 0}
+                isDark={index % 2 === 1}
                 onManage={setManagedId}
               />
             ))}

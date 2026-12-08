@@ -1,5 +1,10 @@
 .project-section {
-  background: transparent;
+  background: var(--ink);
+  color: var(--ink-dark);
+}
+
+.project-section .section-lead {
+  color: var(--muted-dark);
 }
 
 .project-section__status {
@@ -7,7 +12,7 @@
   margin: 1rem 0 0;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--muted);
+  color: var(--muted-dark);
   font-variant-numeric: tabular-nums;
 }
 
@@ -15,11 +20,11 @@
   margin: 0.75rem 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--rule-strong);
+  border-top: 1px solid var(--rule-dark);
 }
 
 .repo-list__item {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-dark);
 }
 
 .repo-actions {
@@ -28,18 +33,21 @@
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 2rem;
 }
 
 .repo-actions__btn {
-  min-height: 2.5rem;
-  padding: 0 1.25rem;
-  font: inherit;
-  font-size: 0.9375rem;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+  background: transparent;
+  border: 1px solid var(--rule-dark);
+  border-radius: var(--radius-xs);
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
@@ -48,20 +56,25 @@
 }
 
 .repo-actions__btn:hover {
-  border-color: var(--ink);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .repo-actions__btn--primary {
-  border-color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .repo-actions__btn--primary:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--ink-dark);
+  border-color: var(--ink-dark);
+  color: var(--ink);
 }
 
 .repo-actions__btn:focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -69,9 +82,9 @@
   margin-top: 1.5rem;
   padding: 2.5rem 1.25rem;
   text-align: center;
-  background: var(--surface);
-  border: 1px dashed var(--rule);
-  border-radius: var(--radius-md);
+  background: var(--surface-dark);
+  border: 1px dashed var(--rule-dark);
+  border-radius: var(--radius-xs);
 }
 
 .project-empty__title {
@@ -79,12 +92,12 @@
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-dark);
 }
 
 .project-empty__message {
   margin: 0 0 1rem;
-  color: var(--muted);
+  color: var(--muted-dark);
 }
 
 .project-empty__message:last-child {
@@ -92,25 +105,32 @@
 }
 
 .project-empty__btn {
-  height: 2.25rem;
-  padding: 0 1rem;
-  font: inherit;
-  font-size: 0.9375rem;
-  color: var(--paper);
-  background: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: var(--radius-sm);
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-xs);
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
 
 .project-empty__btn:hover {
-  background: var(--pine);
-  border-color: var(--pine);
+  background: var(--ink-dark);
+  border-color: var(--ink-dark);
+  color: var(--ink);
 }
 
 .project-empty__btn:focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

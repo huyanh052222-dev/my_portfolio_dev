@@ -1,47 +1,55 @@
 .footer {
-  background: transparent;
   padding-top: var(--space-section);
-  border-top: 1px solid var(--rule);
-  color: var(--ink);
-  scroll-margin-top: var(--navbar-height);
+  padding-bottom: 0;
+  color: var(--ink-dark);
 }
 
 .footer__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-6) clamp(2rem, 4vw, 3.5rem);
-  align-items: start;
+  gap: var(--space-6) clamp(2rem, 4.5vw, 4rem);
+  align-items: end;
 }
 
 .footer__header {
-  grid-column: 1 / 5;
+  grid-column: 1 / 7;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: var(--space-3);
+}
+
+.footer__display-title {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+  font-size: clamp(3.5rem, 9.5vw, 7.5rem);
+  color: var(--ink-dark);
 }
 
 .footer__intro {
-  margin: 0.35rem 0 0;
-  max-width: 34ch;
-  line-height: 1.65;
-  color: var(--muted);
+  margin: 0;
+  max-width: 36ch;
+  line-height: 1.6;
+  color: var(--muted-dark);
 }
 
 .footer__links {
-  grid-column: 5 / 13;
+  grid-column: 7 / 13;
   font-style: normal;
-  max-width: var(--measure);
 }
 
 .footer__links ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-dark);
 }
 
 .footer__links li {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-dark);
 }
 
 .footer__links a {
@@ -49,23 +57,40 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  min-height: 48px;
-  padding-block: 0.5rem;
-  color: var(--ink);
+  min-height: 56px;
+  padding-block: 0.75rem;
+  color: var(--ink-dark);
   text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.footer__link-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.footer__link-idx {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.footer__link-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-dark);
   transition: color var(--duration-fast) var(--ease-standard);
 }
 
-.footer__link-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-weight: 500;
-}
-
-.footer__link-label svg {
-  color: var(--pine);
-  flex-shrink: 0;
+.footer__link-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .footer__link-meta {
@@ -73,19 +98,21 @@
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: var(--muted-dark);
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .footer__links a:hover {
-  color: var(--pine);
+  color: var(--accent);
 }
 
+.footer__links a:hover .footer__link-icon,
 .footer__links a:hover .footer__link-meta {
-  color: var(--pine);
+  color: var(--accent);
 }
 
 .footer a:focus-visible {
-  outline: 2px solid var(--pine);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
@@ -96,11 +123,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-6);
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--rule);
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule-dark);
   font-size: var(--text-sm);
-  color: var(--muted);
+  color: var(--muted-dark);
 }
 
 .footer__base p {
@@ -110,24 +137,24 @@
 .footer__top {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 48px;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--pine);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .footer__top:hover {
-  color: var(--ink);
+  color: var(--ink-dark);
 }
 
 @media (max-width: 900px) {
   .footer__grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-6);
   }
 
   .footer__header,
