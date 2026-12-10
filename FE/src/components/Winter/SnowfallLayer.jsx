@@ -18,7 +18,7 @@ function rand(min, max) {
  * issues rotated drawImage calls instead of re-tracing paths.
  */
 function createFlakeSprite(radius, opacity) {
-  const pad = 2;
+  const pad = 3;
   const size = Math.ceil((radius + pad) * 2);
   const sprite = document.createElement('canvas');
   sprite.width = size;
@@ -27,22 +27,35 @@ function createFlakeSprite(radius, opacity) {
   const c = size / 2;
 
   ctx.translate(c, c);
-  ctx.strokeStyle = `rgba(222, 238, 248, ${opacity})`;
   ctx.lineCap = 'round';
-  ctx.lineWidth = Math.max(radius * 0.24, 0.8);
 
-  for (let arm = 0; arm < 6; arm += 1) {
-    ctx.rotate(Math.PI / 3);
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(0, -radius);
-    const branch = radius * 0.55;
-    ctx.moveTo(0, -branch);
-    ctx.lineTo(radius * 0.34, -branch - radius * 0.26);
-    ctx.moveTo(0, -branch);
-    ctx.lineTo(-radius * 0.34, -branch - radius * 0.26);
-    ctx.stroke();
-  }
+  const arms = () => {
+    for (let arm = 0; arm < 6; arm += 1) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -radius);
+      const branch = radius * 0.55;
+      ctx.moveTo(0, -branch);
+      ctx.lineTo(radius * 0.34, -branch - radius * 0.26);
+      ctx.moveTo(0, -branch);
+      ctx.lineTo(-radius * 0.34, -branch - radius * 0.26);
+      ctx.stroke();
+    }
+  };
+
+  // Blue-gray shadow pass first so white flakes stay readable on the
+  // icy Winter Edition background (and on dark section bands).
+  ctx.save();
+  ctx.translate(0.8, 1);
+  ctx.strokeStyle = `rgba(74, 96, 112, ${Math.min(opacity * 0.55, 0.5)})`;
+  ctx.lineWidth = Math.max(radius * 0.34, 1.1);
+  arms();
+  ctx.restore();
+
+  ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+  ctx.lineWidth = Math.max(radius * 0.24, 0.8);
+  arms();
 
   return { sprite, half: c };
 }

@@ -3,6 +3,7 @@ import { ArrowUpRight, SlidersHorizontal } from 'lucide-react';
 import { useProductions } from '../../hooks/useProductions';
 import { ProjectCover } from '../ProjectCover/ProjectCover';
 import { ProjectImageManager } from '../ProjectImageManager/ProjectImageManager';
+import { Garland } from '../Christmas/Garland';
 import './ProductionSection.css';
 
 const STATUS_META = {
@@ -192,6 +193,7 @@ export function ProductionSection() {
       className="section-band section-band--light production-section"
       aria-labelledby="production-heading"
     >
+      <Garland seed={2} />
       <div className="container">
         <header className="section-header">
           <span className="section-marker">02 / FEATURED</span>

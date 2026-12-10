@@ -1,4 +1,5 @@
 import { SITE_CONTENT } from '../../config/siteContent';
+import { Garland } from '../Christmas/Garland';
 import './EngineeringSection.css';
 
 export function EngineeringSection() {
@@ -10,6 +11,7 @@ export function EngineeringSection() {
       className="section-band section-band--light eng"
       aria-labelledby="engineering-heading"
     >
+      <Garland seed={4} />
       <div className="container">
         <header className="section-header">
           <span className="section-marker">04 / INDEX</span>

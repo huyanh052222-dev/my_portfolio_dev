@@ -96,8 +96,8 @@ export function SnowCap({ className = '', height = 18, seed = 3, dips = false })
       >
         <path d={drift} fill="#a9c2dd" transform="translate(0 1.8)" />
         {icicles && <path d={icicles} fill="#a9c2dd" transform="translate(0 1.4)" />}
-        {icicles && <path d={icicles} fill="#dcebf7" />}
-        <path d={drift} fill="#e9f2fb" />
+        {icicles && <path d={icicles} fill="#f2f7fc" />}
+        <path d={drift} fill="#ffffff" />
       </svg>
     </span>
   );

@@ -5,6 +5,7 @@ import { ProjectToolbar } from '../ProjectToolbar/ProjectToolbar';
 import { ProjectCard } from '../ProjectCard/ProjectCard';
 import { LoadingState } from '../LoadingState/LoadingState';
 import { ErrorState } from '../ErrorState/ErrorState';
+import { Garland } from '../Christmas/Garland';
 import './ProjectSection.css';
 
 export function ProjectSection({
@@ -76,6 +77,7 @@ export function ProjectSection({
       className="section-band section-band--dark project-section"
       aria-labelledby="repositories-heading"
     >
+      <Garland seed={3} />
       <div className="container">
         <header className="section-header">
           <span className="section-marker">03 / ARCHIVE</span>

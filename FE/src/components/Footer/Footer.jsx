@@ -1,5 +1,6 @@
 import { Facebook, Github } from 'lucide-react';
 import { SITE_CONTENT } from '../../config/siteContent';
+import { Garland } from '../Christmas/Garland';
 import './Footer.css';
 
 function ZaloIcon() {
@@ -41,6 +42,7 @@ export function Footer() {
       className="section-band section-band--dark footer"
       aria-labelledby="contact-heading"
     >
+      <Garland seed={5} />
       <div className="container footer__grid">
         <div className="footer__header">
           <span className="section-marker">05 / CONTACT</span>

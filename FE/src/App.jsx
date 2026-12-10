@@ -5,6 +5,7 @@ import { Footer } from './components/Footer/Footer';
 import { LoadingState } from './components/LoadingState/LoadingState';
 import { ProjectsProvider } from './context/ProjectsContext';
 import { WinterEffectProvider } from './components/Winter/WinterEffectProvider';
+import { MusicPlayer } from './components/Music/MusicPlayer';
 import { HomePage } from './pages/HomePage';
 
 const ProjectDetailPage = lazy(() =>
@@ -55,6 +56,8 @@ export function App() {
               <Route path="/projects/:owner/:repo" element={<DetailLayout />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+
+            <MusicPlayer />
           </div>
         </ProjectsProvider>
       </WinterEffectProvider>

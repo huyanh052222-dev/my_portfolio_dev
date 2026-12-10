@@ -1,4 +1,5 @@
 import { SITE_CONTENT } from '../../config/siteContent';
+import { Garland } from '../Christmas/Garland';
 import './AboutSection.css';
 
 export function AboutSection() {
@@ -16,6 +17,7 @@ export function AboutSection() {
       className="section-band section-band--dark about"
       aria-labelledby="about-heading"
     >
+      <Garland seed={1} />
       <div className="container">
         <header className="section-header about__header">
           <span className="section-marker">01 / PROFILE</span>

@@ -95,8 +95,8 @@ function snowAsset(w, h, seed, opts) {
   const p = opts?.ledge ? ledge(w, h, seed) : drift(w, h, seed, opts);
   const inner =
     `<path d='${p}' fill='#a9c2dd' transform='translate(0 1.8)'/>` +
-    `<path d='${p}' fill='#dcebf7' transform='translate(0 0.8)'/>` +
-    `<path d='${p}' fill='#e9f2fb'/>`;
+    `<path d='${p}' fill='#eef4fb' transform='translate(0 0.8)'/>` +
+    `<path d='${p}' fill='#ffffff'/>`;
   return `url("data:image/svg+xml,${encode(svg(w, h, inner))}")`;
 }
 

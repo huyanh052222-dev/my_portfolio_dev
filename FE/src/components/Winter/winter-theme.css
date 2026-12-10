@@ -1,0 +1,99 @@
+/* DEVATLAS Winter Edition palette.
+   One centralized override of the design tokens, gated by the same
+   html[data-winter='on'] attribute the WinterEffectProvider already
+   manages — so the whole theme flips on Dec 1 and back to the cream
+   palette on Jan 1 with zero component changes. No !important, no
+   duplicated rules: components keep reading var() tokens as before. */
+
+html[data-winter='on'] {
+  /* Icy blue-gray core */
+  --paper: #c4d5e1;
+  --surface: #e5edf2;
+  --surface-tint: #d4e1ea;
+  --surface-dark: #223341;
+  --paper-2: #d9e5ee;
+
+  /* Text */
+  --ink: #17232d;
+  --muted: #40566a;
+  --ink-dark: #e5edf2;
+  --muted-dark: #a9bccb;
+
+  /* Lines */
+  --rule: #9db3c4;
+  --rule-strong: #17232d;
+  --rule-dark: #35495d;
+
+  /* Brand yellow, preserved (deepened slightly for icy-bg contrast) */
+  --accent: #d9b900;
+  --accent-ink: #17232d;
+  --accent-strong: #c2a500;
+  --accent-soft: rgba(217, 185, 0, 0.2);
+  --pine: #d9b900;
+  --pine-strong: #c2a500;
+  --pine-soft: rgba(217, 185, 0, 0.18);
+
+  /* Dark section bands read as deep blue-gray, not charcoal */
+  --status-ok: #2c4a5e;
+  --status-ok-soft: rgba(44, 74, 94, 0.14);
+}
+
+/* Subtle blue-gray tonal rhythm between light sections. */
+[data-winter='on'] .section-band--light:nth-of-type(even) {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+[data-winter='on'] .section-band--light:nth-of-type(odd) {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Keep the drifting grid pattern, just cool its ink. */
+[data-winter='on'] .site-grid__layer {
+  background-image:
+    radial-gradient(circle at 0 0, rgba(23, 35, 45, 0.1) 1px, transparent 1px),
+    repeating-linear-gradient(
+      to right,
+      rgba(23, 35, 45, 0.05) 0 1px,
+      transparent 1px 56px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(23, 35, 45, 0.05) 0 1px,
+      transparent 1px 56px
+    );
+}
+
+/* Frosted glass — deliberately limited to floating/edge surfaces so the
+   editorial layout stays crisp. */
+[data-winter='on'] .navbar {
+  background: rgba(196, 213, 225, 0.72);
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+}
+
+[data-winter='on'] .production-spread--light {
+  background: rgba(229, 237, 242, 0.72);
+  backdrop-filter: blur(8px) saturate(1.1);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-winter='on'] .navbar,
+  [data-winter='on'] .production-spread--light {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--paper);
+  }
+
+  [data-winter='on'] .production-spread--light {
+    background: var(--surface);
+  }
+}
+
+@media print {
+  html[data-winter='on'] {
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --ink: #17232d;
+  }
+}

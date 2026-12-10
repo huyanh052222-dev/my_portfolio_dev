@@ -1,4 +1,5 @@
 @import './snow-assets.css';
+@import './winter-theme.css';
 
 /* Global winter layer. Everything is gated behind html[data-winter='on'],
    which WinterEffectProvider sets only during December. */
@@ -52,7 +53,9 @@
 [data-winter='on'] .production-btn::before,
 [data-winter='on'] .repo-actions__btn::before,
 [data-winter='on'] .detail-subnav__pill::before,
-[data-winter='on'] .detail-panel::before {
+[data-winter='on'] .detail-panel::before,
+[data-winter='on'] .music-player--desktop::before,
+[data-winter='on'] .music-sheet::before {
   content: '';
   position: absolute;
   left: 0;
@@ -91,7 +94,9 @@
 [data-winter='on'] .hero__btn::before,
 [data-winter='on'] .production-btn::before,
 [data-winter='on'] .repo-actions__btn::before,
-[data-winter='on'] .detail-subnav__pill::before {
+[data-winter='on'] .detail-subnav__pill::before,
+[data-winter='on'] .music-player--desktop::before,
+[data-winter='on'] .music-sheet::before {
   height: 11px;
   background-image: var(--snow-ridge-sm);
 }

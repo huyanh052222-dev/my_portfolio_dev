@@ -1,5 +1,6 @@
 import './HeroSection.css';
 import { SnowCap } from '../Winter/SnowCap';
+import { ChristmasTrees } from '../Christmas/ChristmasTrees';
 
 const GITHUB_HANDLE = 'huyanh052222-dev';
 const GITHUB_URL = `https://github.com/${GITHUB_HANDLE}`;
@@ -9,6 +10,7 @@ export function HeroSection({ profile }) {
 
   return (
     <section id="hero" className="hero" aria-labelledby="hero-title">
+      <ChristmasTrees />
       <div className="hero__inner">
         <div className="hero__copy">
           <p className="hero__tag">SOFTWARE ENGINEER / FULLSTACK DEVELOPER</p>
