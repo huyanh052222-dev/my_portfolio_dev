@@ -1,0 +1,155 @@
+@import './snow-assets.css';
+
+/* Global winter layer. Everything is gated behind html[data-winter='on'],
+   which WinterEffectProvider sets only during December. */
+
+.snowfall-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Above the sticky UI (100/200), below the custom cursor (9998). */
+  z-index: 400;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* ---- Reusable SnowCap component -------------------------------------- */
+
+.snow-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: none;
+  height: 22px;
+  transform: translateY(-100%);
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+[data-winter='on'] .snow-cap {
+  display: block;
+}
+
+.snow-cap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(23, 23, 23, 0.16));
+}
+
+/* ---- Accumulated snow on existing surfaces --------------------------- */
+
+/* Shared pseudo-element recipe: a drift resting ON TOP of the element's
+   upper edge — its flat base aligns with the edge and the mounds rise above
+   it, exactly like real snow piled on a shelf. */
+[data-winter='on'] .section-band::before,
+[data-winter='on'] .production-spread::before,
+[data-winter='on'] .section-marker::before,
+[data-winter='on'] .hero__btn::before,
+[data-winter='on'] .production-btn::before,
+[data-winter='on'] .repo-actions__btn::before,
+[data-winter='on'] .detail-subnav__pill::before,
+[data-winter='on'] .detail-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 26px;
+  transform: translateY(-100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: var(--snow-ridge-lg);
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 2px 3px rgba(23, 23, 23, 0.14));
+}
+
+[data-winter='on'] .section-band,
+[data-winter='on'] .production-spread,
+[data-winter='on'] .section-marker,
+[data-winter='on'] .hero__btn,
+[data-winter='on'] .production-btn,
+[data-winter='on'] .repo-actions__btn,
+[data-winter='on'] .detail-subnav__pill,
+[data-winter='on'] .detail-panel,
+[data-winter='on'] .hero__figure {
+  position: relative;
+}
+
+/* Alternate seeds keep neighbouring bands from looking stamped from the
+   same mould. */
+[data-winter='on'] .section-band:nth-of-type(even)::before {
+  background-image: var(--snow-ridge-lg-b);
+}
+
+/* Small surfaces (pills, buttons, badges) take a shorter drift. */
+[data-winter='on'] .section-marker::before,
+[data-winter='on'] .hero__btn::before,
+[data-winter='on'] .production-btn::before,
+[data-winter='on'] .repo-actions__btn::before,
+[data-winter='on'] .detail-subnav__pill::before {
+  height: 11px;
+  background-image: var(--snow-ridge-sm);
+}
+
+[data-winter='on'] .production-spread::before,
+[data-winter='on'] .detail-panel::before {
+  background-image: var(--snow-ridge-md);
+}
+
+[data-winter='on'] .production-spread::before {
+  height: 20px;
+}
+
+[data-winter='on'] .detail-panel::before {
+  height: 18px;
+}
+
+/* Sticky navbar: snow cannot pile on its top edge at viewport y=0, so the
+   accumulation reads as a thin drift hanging under the header. Kept short
+   so it never buries the content scrolling past underneath. */
+[data-winter='on'] .navbar {
+  position: sticky;
+}
+
+[data-winter='on'] .navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 13px;
+  background-image: var(--snow-ledge-drip);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(0 2px 3px rgba(23, 23, 23, 0.12));
+}
+
+@media (max-width: 720px) {
+  /* Keep accumulation proportional on narrow viewports. */
+  [data-winter='on'] .section-band::before {
+    height: 22px;
+  }
+
+  [data-winter='on'] .navbar::after {
+    height: 10px;
+  }
+}
+
+@media print {
+  .snowfall-layer,
+  .snow-cap {
+    display: none;
+  }
+
+  [data-winter='on'] .section-band::before,
+  [data-winter='on'] .navbar::after {
+    content: none;
+  }
+}

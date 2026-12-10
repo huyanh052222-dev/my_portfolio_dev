@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar/Navbar';
 import { Footer } from './components/Footer/Footer';
 import { LoadingState } from './components/LoadingState/LoadingState';
 import { ProjectsProvider } from './context/ProjectsContext';
+import { WinterEffectProvider } from './components/Winter/WinterEffectProvider';
 import { HomePage } from './pages/HomePage';
 
 const ProjectDetailPage = lazy(() =>
@@ -36,25 +37,27 @@ function DetailLayout() {
 export function App() {
   return (
     <BrowserRouter>
-      <ProjectsProvider>
-        <div className="site-grid" aria-hidden="true">
-          <div className="site-grid__layer" />
-        </div>
+      <WinterEffectProvider>
+        <ProjectsProvider>
+          <div className="site-grid" aria-hidden="true">
+            <div className="site-grid__layer" />
+          </div>
 
-        <div className="app-shell">
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
+          <div className="app-shell">
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
 
-          <Navbar />
+            <Navbar />
 
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/projects/:owner/:repo" element={<DetailLayout />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
-      </ProjectsProvider>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/projects/:owner/:repo" element={<DetailLayout />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </div>
+        </ProjectsProvider>
+      </WinterEffectProvider>
     </BrowserRouter>
   );
 }

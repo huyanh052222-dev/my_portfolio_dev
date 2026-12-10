@@ -123,7 +123,13 @@
 }
 
 .navbar__mobile {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 99;
   border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
   background: var(--paper);
   padding-block: 0.5rem 1.25rem;
 }

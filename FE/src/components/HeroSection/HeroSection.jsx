@@ -1,4 +1,5 @@
 import './HeroSection.css';
+import { SnowCap } from '../Winter/SnowCap';
 
 const GITHUB_HANDLE = 'huyanh052222-dev';
 const GITHUB_URL = `https://github.com/${GITHUB_HANDLE}`;
@@ -55,10 +56,11 @@ export function HeroSection({ profile }) {
         </div>
 
         <figure className="hero__figure">
+          <SnowCap height={22} seed={17} dips />
           <div className="hero__frame">
             <img
               src="/hero-workspace.jpg"
-              alt="Sunlit wooden engineering desk with a closed laptop, coffee cup, notebook, and desk lamp"
+              alt="Real desk workspace with a Space Black MacBook, desk lamp, stacked books, phone, and earbuds under warm lighting"
               className="hero__photo"
               loading="eager"
               decoding="async"

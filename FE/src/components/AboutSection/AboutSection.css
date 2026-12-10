@@ -175,7 +175,7 @@
   }
 
   .about__portrait-frame {
-    max-width: 360px;
+    max-width: 100%;
   }
 
   .about__block {
