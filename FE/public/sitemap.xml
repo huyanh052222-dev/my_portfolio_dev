@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OWNER_TODO: replace https://YOUR-PORTFOLIO-DOMAIN with the deployed domain. -->
+<!-- Project detail pages are generated from the live GitHub repository list; add stable ones here if desired. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://YOUR-PORTFOLIO-DOMAIN/</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-PORTFOLIO-DOMAIN/#production</loc>
+  </url>
+  <url>
+    <loc>https://YOUR-PORTFOLIO-DOMAIN/#repositories</loc>
+  </url>
+</urlset>

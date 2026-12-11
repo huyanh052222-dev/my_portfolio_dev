@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar/Navbar';
 import { Footer } from './components/Footer/Footer';
 import { LoadingState } from './components/LoadingState/LoadingState';
@@ -7,6 +7,7 @@ import { ProjectsProvider } from './context/ProjectsContext';
 import { WinterEffectProvider } from './components/Winter/WinterEffectProvider';
 import { MusicPlayer } from './components/Music/MusicPlayer';
 import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const ProjectDetailPage = lazy(() =>
   import('./pages/ProjectDetailPage').then((mod) => ({
@@ -54,7 +55,15 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/projects/:owner/:repo" element={<DetailLayout />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route
+                path="*"
+                element={
+                  <>
+                    <NotFoundPage />
+                    <Footer />
+                  </>
+                }
+              />
             </Routes>
 
             <MusicPlayer />

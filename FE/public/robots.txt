@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# OWNER_TODO: replace with the deployed domain before going live.
+Sitemap: https://YOUR-PORTFOLIO-DOMAIN/sitemap.xml

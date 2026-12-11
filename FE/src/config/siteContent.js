@@ -7,7 +7,7 @@ export const SITE_CONTENT = {
     handle: '@huyanh052222-dev',
     role: 'Software Engineer / Frontend Developer',
     focus: 'Frontend & Web Platform',
-    portrait: '/hero-portrait.png',
+    portrait: '/hero-portrait.webp',
     bio: 'I am a software developer focused on building clean, maintainable web interfaces, and on growing my engineering depth across the frontend and the wider web platform.',
     // OWNER_TODO: optional longer personal paragraph.
     extraBio: '',

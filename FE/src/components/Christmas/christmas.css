@@ -93,6 +93,17 @@
 .xmas-tree-slot--right { right: 4.5%; }
 .xmas-tree-slot--far-right { right: 0.5%; }
 
+/* Wide screens: keep the right grove clear of the hero photo caption. */
+@media (min-width: 1200px) {
+  .xmas-tree-slot--right {
+    right: 1.5%;
+  }
+
+  .xmas-tree-slot--right .xmas-tree--lg {
+    width: 64px;
+  }
+}
+
 .xmas-tree {
   height: auto;
   filter: drop-shadow(0 6px 10px rgba(23, 35, 45, 0.22));

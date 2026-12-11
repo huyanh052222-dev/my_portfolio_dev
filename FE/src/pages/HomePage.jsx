@@ -27,9 +27,11 @@ export function HomePage() {
       const id = aliases[targetId] || targetId;
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
       } else if (targetId === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       }
 
       if (location.state?.scrollTo) {

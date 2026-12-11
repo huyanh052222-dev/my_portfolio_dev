@@ -1,0 +1,68 @@
+.notfound {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-xl, 4rem);
+}
+
+.notfound__inner {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.notfound__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+
+.notfound__text {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.notfound__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.notfound__btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.7rem 1.4rem;
+  transition:
+    background-color var(--duration-fast, 150ms) var(--ease-standard, ease),
+    color var(--duration-fast, 150ms) var(--ease-standard, ease);
+}
+
+.notfound__btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.notfound__btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.notfound__btn--primary:hover {
+  background: var(--accent, #d9b900);
+  color: var(--ink);
+  border-color: var(--ink);
+}
