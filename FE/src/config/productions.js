@@ -33,9 +33,11 @@
 export const PRODUCTIONS = [
   {
     id: 'Historia',
-    name: 'Historia - Vietnam History Discovery',
+    // name: 'Historia - Vietnam History Discovery',
+    name: 'T-34-85 Simulator Game',
     description:
-      'Discovery History of Vietnam easier and faster.',
+      // 'Discovery History of Vietnam easier and faster.',
+      'Feeling into historical tank and more!',
     liveUrl: 'https://game-test-wheat.vercel.app',
     repos: ['huyanh052222-dev/Historia'],
     // OWNER_TODO: fill in your role and key responsibilities (omitted from UI while empty)
