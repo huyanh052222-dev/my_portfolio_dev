@@ -25,9 +25,9 @@
 }
 
 .production-spread--dark {
-  background: var(--ink);
+  background: var(--band-dark-bg, #171717);
   color: var(--ink-dark);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rule-dark);
 }
 
 .production-spread__media {

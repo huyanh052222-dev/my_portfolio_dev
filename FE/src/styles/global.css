@@ -124,17 +124,17 @@ pre {
   background-image:
     radial-gradient(
       circle at 0 0,
-      rgba(20, 23, 21, 0.11) 1px,
+      var(--grid-dot, rgba(20, 23, 21, 0.11)) 1px,
       transparent 1px
     ),
     repeating-linear-gradient(
       to right,
-      rgba(20, 23, 21, 0.055) 0 1px,
+      var(--grid-line, rgba(20, 23, 21, 0.055)) 0 1px,
       transparent 1px 56px
     ),
     repeating-linear-gradient(
       to bottom,
-      rgba(20, 23, 21, 0.055) 0 1px,
+      var(--grid-line, rgba(20, 23, 21, 0.055)) 0 1px,
       transparent 1px 56px
     );
   background-size: 56px 56px, auto, auto;
@@ -180,7 +180,7 @@ footer[id] {
 }
 
 .section-band--dark {
-  background: var(--ink);
+  background: var(--band-dark-bg, #171717);
   color: var(--ink-dark);
   border-top-color: var(--rule-dark);
 }

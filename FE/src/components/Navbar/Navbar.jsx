@@ -1,8 +1,26 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Github, Menu, X } from 'lucide-react';
+import { Github, Menu, Moon, Sun, X } from 'lucide-react';
 import { GITHUB_PROFILE_URL } from '../../services/githubService';
 import './Navbar.css';
+
+const THEME_STORAGE_KEY = 'devatlas:theme';
+
+function getInitialTheme() {
+  if (typeof document !== 'undefined') {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+  }
+  if (typeof window !== 'undefined') {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return 'light';
+}
 
 const NAV_LINKS = [
   { id: 'hero', label: 'Hero' },
@@ -20,10 +38,33 @@ const SECTION_TO_LINK = {};
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [theme, setTheme] = useState(getInitialTheme);
 
   const location = useLocation();
   const navigate = useNavigate();
   const isHomePage = location.pathname === '/';
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#101010' : '#F4F2EC');
+    }
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     if (!isHomePage) return undefined;
@@ -116,6 +157,22 @@ export function Navbar() {
 
         <nav className="navbar__nav" aria-label="Primary">
           <ul className="navbar__links">{renderLinks('navbar__link')}</ul>
+          <button
+            type="button"
+            className="navbar__theme-btn"
+            aria-pressed={theme === 'dark'}
+            aria-label={
+              theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+            }
+            onClick={toggleTheme}
+          >
+            {theme === 'dark' ? (
+              <Sun size={15} aria-hidden="true" />
+            ) : (
+              <Moon size={15} aria-hidden="true" />
+            )}
+            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
           <a
             href={GITHUB_PROFILE_URL}
             target="_blank"
@@ -153,16 +210,36 @@ export function Navbar() {
           <ul className="navbar__mobile-links">
             {renderLinks('navbar__mobile-link')}
           </ul>
-          <a
-            href={GITHUB_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="navbar__mobile-github"
-            onClick={() => setMenuOpen(false)}
-          >
-            <Github size={16} aria-hidden="true" />
-            <span>GitHub</span>
-          </a>
+          <div className="navbar__mobile-actions">
+            <button
+              type="button"
+              className="navbar__mobile-theme"
+              aria-pressed={theme === 'dark'}
+              aria-label={
+                theme === 'dark'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
+              }
+              onClick={toggleTheme}
+            >
+              {theme === 'dark' ? (
+                <Sun size={15} aria-hidden="true" />
+              ) : (
+                <Moon size={15} aria-hidden="true" />
+              )}
+              <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+            </button>
+            <a
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="navbar__mobile-github"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Github size={16} aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
       </nav>
     </header>

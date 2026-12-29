@@ -1,5 +1,5 @@
 .project-section {
-  background: var(--ink);
+  background: var(--band-dark-bg, #171717);
   color: var(--ink-dark);
 }
 

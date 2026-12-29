@@ -36,7 +36,7 @@ export function MobileMusicPlayer({ track, player }) {
         role="region"
         aria-label="Music player"
         aria-hidden={!open}
-        inert={!open ? '' : undefined}
+        inert={!open}
       >
         <div className="music-sheet__head">
           <p className="music-player__title">{track.title}</p>
