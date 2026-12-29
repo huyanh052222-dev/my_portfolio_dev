@@ -47,17 +47,16 @@ export function DesktopMusicPlayer({ track, player }) {
       }`}
       aria-label="Music player"
     >
-      <button
-        type="button"
-        className="music-player__toggle"
-        onClick={toggle}
-        aria-label={isPlaying ? 'Pause music' : 'Play music'}
-      >
-        {isPlaying ? <PauseIcon /> : <PlayIcon />}
-      </button>
-
       {collapsed ? (
         <div className="music-player__compact">
+          <button
+            type="button"
+            className="music-player__toggle"
+            onClick={toggle}
+            aria-label={isPlaying ? 'Pause music' : 'Play music'}
+          >
+            {isPlaying ? <PauseIcon /> : <PlayIcon />}
+          </button>
           <span className="music-player__title">{track.title}</span>
           <button
             type="button"
@@ -74,20 +73,35 @@ export function DesktopMusicPlayer({ track, player }) {
         <div className="music-player__body">
           <div className="music-player__head">
             <p className="music-player__title">{track.title}</p>
-            <NowPlaying isPlaying={isPlaying} />
-            <button
-              type="button"
-              className="music-player__collapse"
-              onClick={() => setCollapsed(true)}
-              aria-expanded={true}
-              aria-label="Collapse music player"
-              title="Collapse music player"
-            >
-              <ChevronDown size={14} aria-hidden="true" />
-            </button>
+            <div className="music-player__head-right">
+              <span className="music-player__time">
+                {formatTime(currentTime)} / {formatTime(duration)}
+              </span>
+              <button
+                type="button"
+                className="music-player__collapse"
+                onClick={() => setCollapsed(true)}
+                aria-expanded={true}
+                aria-label="Collapse music player"
+                title="Collapse music player"
+              >
+                <ChevronDown size={14} aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
-          <div className="music-player__row">
+          <NowPlaying isPlaying={isPlaying} />
+
+          <div className="music-player__controls">
+            <button
+              type="button"
+              className="music-player__toggle"
+              onClick={toggle}
+              aria-label={isPlaying ? 'Pause music' : 'Play music'}
+            >
+              {isPlaying ? <PauseIcon /> : <PlayIcon />}
+            </button>
+
             <input
               type="range"
               className="music-range music-range--progress"
@@ -100,31 +114,28 @@ export function DesktopMusicPlayer({ track, player }) {
               aria-label="Seek position"
               aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
             />
-            <span className="music-player__time">
-              {formatTime(currentTime)} / {formatTime(duration)}
-            </span>
-          </div>
 
-          <div className="music-player__row music-player__row--volume">
-            <button
-              type="button"
-              className="music-player__mute"
-              onClick={toggleMute}
-              aria-label={muted || volume === 0 ? 'Unmute' : 'Mute'}
-            >
-              {muted || volume === 0 ? <VolumeMuteIcon /> : <VolumeIcon />}
-            </button>
-            <input
-              type="range"
-              className="music-range music-range--volume"
-              min={0}
-              max={1}
-              step={0.01}
-              value={muted ? 0 : volume}
-              onChange={(e) => setVolume(Number(e.target.value))}
-              style={{ '--fill': `${(muted ? 0 : volume) * 100}%` }}
-              aria-label="Volume"
-            />
+            <div className="music-player__volume">
+              <button
+                type="button"
+                className="music-player__mute"
+                onClick={toggleMute}
+                aria-label={muted || volume === 0 ? 'Unmute' : 'Mute'}
+              >
+                {muted || volume === 0 ? <VolumeMuteIcon /> : <VolumeIcon />}
+              </button>
+              <input
+                type="range"
+                className="music-range music-range--volume"
+                min={0}
+                max={1}
+                step={0.01}
+                value={muted ? 0 : volume}
+                onChange={(e) => setVolume(Number(e.target.value))}
+                style={{ '--fill': `${(muted ? 0 : volume) * 100}%` }}
+                aria-label="Volume"
+              />
+            </div>
           </div>
         </div>
       )}
